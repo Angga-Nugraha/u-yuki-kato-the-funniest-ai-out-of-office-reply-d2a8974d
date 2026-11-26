@@ -14,6 +14,8 @@ TEXT = (
 
 
 def main():
+    if not 1 <= len(TEXT) <= 160 or not TEXT.strip():
+        raise SystemExit("entry text fails the 1-160 character gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
